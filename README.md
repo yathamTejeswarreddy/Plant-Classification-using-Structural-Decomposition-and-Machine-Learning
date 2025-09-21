@@ -1,0 +1,2 @@
+# Plant-Classification-using-Structural-Decomposition-and-Machine-Learning
+• Designed an application to identify plants from leaf images using MATLAB. • Implemented feature extraction techniques: Colour Mapping, Texture Analysis, Image Morphology, Shape Analysis, and Eigenvalue Transformation. • Applied predictive models including Neural Networks (FFBP, RBF) and Regression (Linear &amp; Logistic). 
