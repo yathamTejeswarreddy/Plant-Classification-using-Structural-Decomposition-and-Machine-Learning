@@ -38,6 +38,7 @@ This project implements a plant classification system that uses image processing
 - Python 3.x
 - Flask (`pip install flask`)
 - Additional Python libraries (like `werkzeug` for secure filename handling)
+- Dataset link: https://sourceforge.net/projects/flavia/files/Leaf%20Image%20Dataset/
 
 ### Steps to Run
 
