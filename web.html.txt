@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plant Classification from Leaf Image</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 150, 0, 0.2);
+            width: 350px;
+            text-align: center;
+        }
+        h1 {
+            color: #2e7d32;
+        }
+        input[type="file"] {
+            margin: 20px 0;
+        }
+        button {
+            background-color: #43a047;
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #388e3c;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Plant Leaf Classification</h1>
+        <form id="uploadForm" enctype="multipart/form-data" method="post">
+            <input type="file" id="leafImage" name="leafImage" accept="image/*" required />
+            <button type="submit">Classify Plant</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script>
+      document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const resultDiv = document.getElementById('result');
+          resultDiv.textContent = 'Classifying...';
+
+          const fileInput = document.getElementById('leafImage');
+          const formData = new FormData();
+          formData.append("leafImage", fileInput.files[0]);
+
+          try {
+              const response = await fetch('/predict', {
+                  method: 'POST',
+                  body: formData,
+              });
+              const data = await response.json();
+              if (data.error) {
+                  resultDiv.textContent = 'Error: ' + data.error;
+              } else {
+                  resultDiv.textContent = 'Predicted Plant: ' + data.prediction;
+              }
+          } catch (error) {
+              resultDiv.textContent = 'Error in prediction request.';
+          }
+      });
+    </script>
+</body>
+</html>
